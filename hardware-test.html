@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a1d">
+  <title>HALL GUARD · 하드웨어 테스트</title>
+  <link rel="stylesheet" href="hardware-test.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="HALL GUARD 홈">
+        <span class="brand-mark">H</span>
+        <span><b>HALL GUARD</b><small>HARDWARE TEST</small></span>
+      </a>
+      <div class="connection-state" id="connectionState" data-state="disconnected">
+        <i></i><span id="connectionLabel">보드 연결 안 됨</span>
+      </div>
+      <button class="button danger quick-stop" id="quickStopButton" type="button" disabled>긴급 정지</button>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow">LOCAL DEVICE MONITOR</div>
+      <h1>하드웨어 테스트</h1>
+      <p>Arduino Uno를 USB로 연결하고 버튼, 초음파 거리, LED, 모터 동작을 확인하세요.</p>
+    </section>
+
+    <section class="panel connection-panel">
+      <div class="panel-copy">
+        <h2>보드 연결</h2>
+        <p id="connectionHelp">Chrome에서 연결을 누르고 Arduino Uno가 연결된 포트를 선택하세요.</p>
+      </div>
+      <div class="controls">
+        <button class="button primary" id="connectButton" type="button">보드 연결</button>
+        <button class="button secondary" id="disconnectButton" type="button" disabled>연결 해제</button>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="하드웨어 상태">
+      <article class="metric-card">
+        <span class="metric-label">A2 버튼 센서</span>
+        <strong id="buttonValue">대기</strong>
+        <small id="buttonNote">버튼 입력을 기다립니다</small>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">A1 초음파 거리</span>
+        <strong><span id="distanceValue">—</span><em id="distanceUnit">cm</em></strong>
+        <small id="distanceNote">측정 대기 중</small>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">A0 · A4 LED</span>
+        <strong id="ledValue">꺼짐</strong>
+        <small>버튼 입력 후 2초 점등</small>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">A5 모터</span>
+        <strong id="motorValue">정지</strong>
+        <small id="motorNote">10cm 미만에서 정지</small>
+      </article>
+    </section>
+
+    <section class="panel test-panel">
+      <div class="panel-heading">
+        <div>
+          <div class="eyebrow">CONTROL</div>
+          <h2>동작 시험</h2>
+        </div>
+        <div class="controls">
+          <button class="button secondary" id="motorPulseButton" type="button" disabled>A5 모터 1초 시험</button>
+          <button class="button primary" id="testButton" type="button" disabled>시험 시작</button>
+          <button class="button danger" id="stopButton" type="button" disabled>긴급 정지</button>
+        </div>
+      </div>
+      <p class="hint">A5 모터 1초 시험은 초음파 감지와 별도로 드라이버 출력을 확인합니다. 전체 시험은 시험 시작을 누르거나 A2 버튼을 누르세요. A2 버튼은 눌렀을 때 GND로 연결되어야 합니다. LED는 2초 켜지고, 거리가 10cm 이상이면 모터가 작동하고 10cm 미만이면 멈춥니다. 거리 응답이 없으면 모터는 정지합니다. 모터는 드라이버를 거쳐 연결해야 합니다. 긴급 정지 버튼이나 Esc 키로 언제든 멈출 수 있습니다.</p>
+      <div class="threshold"><span class="threshold-dot"></span> 거리 정지 기준 <b>10cm</b></div>
+    </section>
+
+    <section class="panel log-panel">
+      <div class="panel-heading">
+        <div>
+          <div class="eyebrow">SERIAL MONITOR</div>
+          <h2>실시간 기록</h2>
+        </div>
+        <button class="button secondary small" id="clearLogButton" type="button">기록 지우기</button>
+      </div>
+      <ol class="event-log" id="eventLog" aria-live="polite">
+        <li class="empty-log">보드를 연결하면 센서와 동작 기록이 여기에 표시됩니다.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <a href="/">← Hall Guard 홈</a>
+      <span>연결 포트는 브라우저가 요청할 때 직접 선택합니다.</span>
+    </footer>
+  </main>
+  <script type="module" src="hardware-test.js"></script>
+</body>
+</html>
